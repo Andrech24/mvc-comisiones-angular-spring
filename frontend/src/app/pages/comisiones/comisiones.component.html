@@ -1,0 +1,44 @@
+<div class="page">
+  <div class="card">
+    <h1>Calcular comisión de ventas</h1>
+    <p class="subtitle">Proyecto MVC con Angular, Spring Boot y Supabase</p>
+
+    <div class="form-grid">
+      <div>
+        <label for="fechaInicio">Fecha inicio</label>
+        <input id="fechaInicio" type="date" [(ngModel)]="fechaInicio" />
+      </div>
+
+      <div>
+        <label for="fechaFin">Fecha fin</label>
+        <input id="fechaFin" type="date" [(ngModel)]="fechaFin" />
+      </div>
+    </div>
+
+    <button (click)="calcular()" [disabled]="cargando">
+      {{ cargando ? 'Calculando...' : 'Calcular comisiones' }}
+    </button>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div class="results" *ngIf="resultados.length > 0">
+      <h2>Resultados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Vendedor</th>
+            <th>Total ventas</th>
+            <th>Total comisión</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of resultados">
+            <td>{{ item.nombre }}</td>
+            <td>${{ item.totalVentas | number:'1.2-2' }}</td>
+            <td>${{ item.totalComision | number:'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
